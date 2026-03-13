@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaz Cook · La Jolla Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ocean: #1B4B6B;
+  --ocean-deep: #0D2E42;
+  --ocean-light: #2E6B94;
+  --seafoam: #A8C5C0;
+  --sand: #F5F0E8;
+  --sand2: #EDE8DE;
+  --salt: #FAFAF8;
+  --driftwood: #8A7A6A;
+  --driftwood2: #C4B8A8;
+  --coral: #D4735A;
+  --white: #FFFFFF;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'DM Sans', sans-serif;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--salt);color:var(--ocean-deep);font-family:var(--font-sans);font-weight:300;overflow-x:hidden}
+
+/* CURSOR */
+.cur{position:fixed;width:8px;height:8px;background:var(--coral);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .12s var(--ease)}
+.cur-ring{position:fixed;width:32px;height:32px;border:1px solid var(--ocean-light);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .35s var(--ease);opacity:.5}
+body:hover .cur-ring{opacity:.5}
+@media (hover:none), (pointer:coarse){.cur,.cur-ring{display:none!important}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:32px 72px;display:flex;justify-content:space-between;align-items:center;transition:all .4s var(--ease)}
+nav.s{padding:18px 72px;background:rgba(250,250,248,.95);backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nav-logo-name{font-family:var(--font-serif);font-size:22px;font-weight:400;color:var(--white);letter-spacing:.5px;transition:color .4s}
+nav.s .nav-logo-name{color:var(--ocean-deep)}
+.nav-logo-sub{font-family:var(--font-sans);font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.5);transition:color .4s}
+nav.s .nav-logo-sub{color:var(--driftwood)}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;transition:color .3s}
+nav.s .nav-links a{color:var(--driftwood)}
+.nav-links a:hover{color:var(--white)}
+nav.s .nav-links a:hover{color:var(--ocean)}
+.nav-btn{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--white);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:11px 24px;text-decoration:none;transition:all .3s}
+nav.s .nav-btn{color:var(--ocean-deep);background:var(--ocean-deep);color:var(--white);border-color:var(--ocean-deep)}
+.nav-btn:hover{background:var(--coral);border-color:var(--coral)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--ocean-deep);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 72px 90px}
+
+/* animated wave lines */
+.hero-waves{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.wave{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.04)}
+.wave:nth-child(1){width:900px;height:900px;top:-200px;right:-200px;animation:waveFloat 12s ease-in-out infinite}
+.wave:nth-child(2){width:600px;height:600px;top:-50px;right:100px;animation:waveFloat 9s ease-in-out infinite reverse}
+.wave:nth-child(3){width:1200px;height:1200px;bottom:-400px;left:-300px;animation:waveFloat 15s ease-in-out infinite}
+@keyframes waveFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(3deg)}}
+
+/* giant watermark */
+.hero-wm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--font-serif);font-size:clamp(120px,18vw,260px);font-weight:300;font-style:italic;color:rgba(255,255,255,.025);white-space:nowrap;pointer-events:none;letter-spacing:-4px;line-height:1}
+
+/* gradient overlay */
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,46,66,.4) 0%,transparent 60%),linear-gradient(to top,rgba(13,46,66,.95) 0%,rgba(13,46,66,.3) 40%,transparent 70%);pointer-events:none}
+
+.hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;gap:80px;align-items:flex-end;width:100%}
+
+.hero-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:28px;animation:slideUp .9s .2s var(--ease) both}
+.eyebrow-line{width:40px;height:1px;background:var(--coral)}
+.eyebrow-txt{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--coral)}
+
+.hero-h{font-family:var(--font-serif);font-weight:300;line-height:.92;color:var(--white)}
+.hero-h .l1{font-size:clamp(60px,8.5vw,128px);display:block;animation:slideUp .9s .35s var(--ease) both}
+.hero-h .l2{font-size:clamp(60px,8.5vw,128px);display:block;font-style:italic;color:var(--seafoam);padding-left:clamp(30px,5vw,100px);animation:slideUp .9s .5s var(--ease) both}
+.hero-h .l3{font-size:clamp(60px,8.5vw,128px);display:block;animation:slideUp .9s .65s var(--ease) both}
+
+.hero-sub{font-size:15px;line-height:1.9;color:rgba(255,255,255,.45);max-width:440px;margin-top:32px;animation:slideUp .9s .85s var(--ease) both}
+
+.hero-right{display:flex;flex-direction:column;gap:3px;animation:slideRight .9s .5s var(--ease) both}
+.h-stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);padding:22px 28px;min-width:190px;transition:background .3s;position:relative;overflow:hidden}
+.h-stat::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--coral);transform:scaleY(0);transform-origin:bottom;transition:transform .4s var(--ease)}
+.h-stat:hover{background:rgba(255,255,255,.08)}
+.h-stat:hover::before{transform:scaleY(1)}
+.h-stat-n{font-family:var(--font-serif);font-size:38px;font-weight:300;color:var(--white);line-height:1;margin-bottom:4px}
+.h-stat-l{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3)}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+
+/* TICKER */
+.ticker{background:var(--coral);padding:14px 0;overflow:hidden}
+.ticker-inner{display:inline-flex;animation:tick 25s linear infinite}
+.tick-item{font-family:var(--font-sans);font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,.85);padding:0 52px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.on{opacity:1;transform:translateY(0)}
+.rv-l{opacity:0;transform:translateX(-36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv-l.on{opacity:1;transform:translateX(0)}
+.rv-r{opacity:0;transform:translateX(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv-r.on{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.35s}.d4{transition-delay:.5s}.d5{transition-delay:.65s}
+
+/* EYEBROW REUSE */
+.s-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.s-eyebrow-l{width:28px;height:1px;background:var(--coral);flex-shrink:0}
+.s-eyebrow-t{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--coral)}
+.s-title{font-family:var(--font-serif);font-size:clamp(36px,4.5vw,62px);font-weight:300;line-height:1.08;color:var(--ocean-deep);margin-bottom:24px}
+.s-title em{font-style:italic;color:var(--ocean-light)}
+.s-body{font-size:15px;line-height:1.95;color:var(--driftwood);font-weight:300}
+
+/* ABOUT */
+.about{padding:140px 72px;display:grid;grid-template-columns:1fr 1fr;gap:120px;align-items:center;background:var(--salt)}
+.about-img-wrap{position:relative}
+.about-img{width:100%;aspect-ratio:3/4;overflow:hidden;position:relative}
+.about-img-bg{width:100%;height:100%;background:linear-gradient(160deg,#8BAFC0 0%,#3A6E8A 50%,#1B4B6B 100%);display:flex;align-items:center;justify-content:center}
+.about-initial{font-family:var(--font-serif);font-size:200px;font-weight:300;font-style:italic;color:rgba(255,255,255,.12);line-height:1}
+.about-img::before{content:'';position:absolute;top:16px;left:16px;width:40px;height:40px;border-top:2px solid var(--coral);border-left:2px solid var(--coral);z-index:2}
+.about-img::after{content:'';position:absolute;bottom:16px;right:16px;width:40px;height:40px;border-bottom:2px solid var(--coral);border-right:2px solid var(--coral);z-index:2}
+.about-badge{position:absolute;bottom:-28px;right:-28px;width:130px;height:130px;background:var(--ocean-deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.badge-stars{color:var(--seafoam);font-size:12px;letter-spacing:3px}
+.badge-n{font-family:var(--font-serif);font-size:36px;font-weight:300;color:var(--white);line-height:1}
+.badge-l{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);text-align:center;line-height:1.4}
+.creds{margin-top:44px;border-top:1px solid var(--sand2)}
+.cred{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--sand2)}
+.cred-icon{width:34px;height:34px;background:rgba(27,75,107,.08);color:var(--ocean);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.cred-txt{font-size:13px;color:var(--ocean-deep);letter-spacing:.3px}
+
+/* LISTINGS — horizontal scroll strip */
+.listings{padding:120px 0 120px 72px;background:var(--sand)}
+.listings-header{display:flex;justify-content:space-between;align-items:flex-end;padding-right:72px;margin-bottom:56px}
+.view-all{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--ocean);text-decoration:none;display:flex;align-items:center;gap:10px;transition:gap .3s}
+.view-all:hover{gap:16px}
+.view-all::after{content:'→';font-size:13px}
+.listings-scroll{display:flex;gap:20px;overflow-x:auto;padding-right:72px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.listings-scroll::-webkit-scrollbar{display:none}
+.lcard{flex-shrink:0;width:320px;background:var(--white);overflow:hidden;cursor:pointer;scroll-snap-align:start;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.lcard:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(27,75,107,.1)}
+.lcard.big{width:440px}
+.lcard-img{overflow:hidden;position:relative}
+.lcard.big .lcard-img{height:320px}
+.lcard:not(.big) .lcard-img{height:220px}
+.lcard-img-inner{width:100%;height:100%;transition:transform .7s var(--ease)}
+.lcard:hover .lcard-img-inner{transform:scale(1.04)}
+.lbg1{background:linear-gradient(160deg,#B5C8D4 0%,#6A9EB5 60%,#2E6B94 100%)}
+.lbg2{background:linear-gradient(160deg,#C4B8A8 0%,#8A7868 60%,#5A4838 100%)}
+.lbg3{background:linear-gradient(160deg,#A8C0B8 0%,#5A8878 60%,#2A5848 100%)}
+.lbg4{background:linear-gradient(160deg,#C8B8A0 0%,#9A8870 60%,#6A5840 100%)}
+.lcard-badge{position:absolute;top:16px;left:16px;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;padding:7px 14px}
+.badge-act{background:var(--coral);color:var(--white)}
+.badge-pnd{background:var(--ocean-deep);color:var(--white)}
+.badge-sld{background:rgba(255,255,255,.9);color:var(--ocean-deep)}
+.lcard-body{padding:22px 24px 26px}
+.lcard-price{font-family:var(--font-serif);font-size:clamp(22px,2.5vw,32px);font-weight:300;color:var(--ocean-deep);margin-bottom:4px}
+.lcard-addr{font-size:13px;color:var(--driftwood);margin-bottom:18px;font-weight:300}
+.lcard-meta{display:flex;gap:20px;border-top:1px solid var(--sand2);padding-top:14px}
+.lmeta{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--driftwood)}
+.lmeta strong{display:block;font-family:var(--font-serif);font-size:17px;font-weight:300;color:var(--ocean-deep);margin-bottom:2px}
+
+/* STATS */
+.stats{background:var(--ocean-deep);padding:80px 72px;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.stats::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none}
+.stat-item{text-align:center;padding:0 40px;border-right:1px solid rgba(255,255,255,.08)}
+.stat-item:last-child{border-right:none}
+.stat-n{font-family:var(--font-serif);font-size:clamp(44px,5vw,72px);font-weight:300;color:var(--white);display:block;line-height:1;margin-bottom:10px}
+.stat-n sup{font-size:.45em;color:var(--coral);vertical-align:super}
+.stat-l{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3)}
+
+/* TESTIMONIALS */
+.testi{padding:140px 72px;background:var(--salt)}
+.testi-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:72px}
+.tc{background:var(--sand);padding:44px 40px;transition:background .4s}
+.tc:hover{background:rgba(27,75,107,.05)}
+.tc-stars{color:var(--coral);font-size:12px;letter-spacing:3px;margin-bottom:24px}
+.tc-q{font-family:var(--font-serif);font-size:18px;font-style:italic;font-weight:300;color:var(--ocean-deep);line-height:1.8;margin-bottom:28px}
+.tc-name{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ocean-light)}
+.tc-loc{font-size:12px;color:var(--driftwood);margin-top:3px;font-weight:300}
+
+/* NEIGHBORHOODS */
+.nh{padding:140px 72px;background:var(--sand)}
+.nh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:72px}
+.nh-card{position:relative;overflow:hidden;aspect-ratio:2/3;cursor:pointer}
+.nh-bg{position:absolute;inset:0;transition:transform .7s var(--ease)}
+.nh-card:hover .nh-bg{transform:scale(1.06)}
+.nh-bg1{background:linear-gradient(180deg,#5A8EA8 0%,#1B4B6B 100%)}
+.nh-bg2{background:linear-gradient(180deg,#8AB0C0 0%,#2E6B94 100%)}
+.nh-bg3{background:linear-gradient(180deg,#9AA8B0 0%,#3A5868 100%)}
+.nh-bg4{background:linear-gradient(180deg,#A8B4BC 0%,#4A6878 100%)}
+.nh-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,46,66,.85) 0%,transparent 60%)}
+.nh-content{position:absolute;bottom:0;left:0;right:0;padding:24px 22px;transform:translateY(12px);transition:transform .4s var(--ease)}
+.nh-card:hover .nh-content{transform:translateY(0)}
+.nh-name{font-family:var(--font-serif);font-size:22px;font-weight:300;color:var(--white);margin-bottom:4px}
+.nh-count{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--seafoam);opacity:0;transition:opacity .4s}
+.nh-card:hover .nh-count{opacity:1}
+
+/* CONTACT */
+.contact{padding:140px 72px;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;background:var(--salt)}
+.contact-form{background:var(--ocean-deep);padding:56px 52px}
+.form-title{font-family:var(--font-serif);font-size:30px;font-weight:300;color:var(--white);margin-bottom:40px}
+.fg{margin-bottom:22px}
+.flabel{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.35);display:block;margin-bottom:8px}
+.finput{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.12);padding:12px 0;font-family:var(--font-sans);font-size:15px;font-weight:300;color:var(--white);outline:none;transition:border-color .3s}
+.finput:focus{border-bottom-color:var(--coral)}
+.finput::placeholder{color:rgba(255,255,255,.25)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ftextarea{min-height:90px;resize:none}
+.fsub{width:100%;background:var(--coral);color:var(--white);border:none;padding:18px;font-family:var(--font-sans);font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:background .3s;margin-top:8px}
+.fsub:hover{background:var(--seafoam)}
+.contact-info{}
+.ci-item{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.ci-icon{width:44px;height:44px;background:rgba(27,75,107,.08);color:var(--ocean);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:background .3s}
+.ci-item:hover .ci-icon{background:var(--ocean);color:var(--white)}
+.ci-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--driftwood)}
+.ci-val{font-size:14px;color:var(--ocean-deep);margin-top:2px}
+
+/* FOOTER */
+footer{background:var(--ocean-deep);padding:40px 72px;display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:var(--font-serif);font-size:18px;font-weight:300;color:var(--white)}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.25);letter-spacing:1px}
+.footer-links{display:flex;gap:28px}
+.footer-links a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--seafoam)}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<nav id="nav">
+  <div>
+    <div class="nav-logo-name">Jaz Cook</div>
+    <div class="nav-logo-sub">La Jolla · San Diego</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Buy</a></li>
+    <li><a href="#">Sell</a></li>
+    <li><a href="#">Neighborhoods</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Contact Jaz</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-waves">
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+  <div class="hero-wm">La Jolla</div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-txt">La Jolla · San Diego · Coastal Luxury</span>
+      </div>
+      <h1 class="hero-h">
+        <span class="l1">Where</span>
+        <span class="l2">Ocean Meets</span>
+        <span class="l3">Opportunity.</span>
+      </h1>
+      <p class="hero-sub">Top-5 luxury agent in San Diego. 35 years of results, referrals, and real relationships — from La Jolla's iconic coves to downtown's skyline condos.</p>
+    </div>
+    <div class="hero-right">
+      <div class="h-stat"><div class="h-stat-n">35<sup style="font-size:.4em;color:var(--seafoam)">yr</sup></div><div class="h-stat-l">Experience</div></div>
+      <div class="h-stat"><div class="h-stat-n">Top 5</div><div class="h-stat-l">San Diego Agent</div></div>
+      <div class="h-stat"><div class="h-stat-n">500<sup style="font-size:.4em;color:var(--seafoam)">+</sup></div><div class="h-stat-l">Homes Closed</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="tick-item">La Jolla</span><span class="tick-item">·</span>
+    <span class="tick-item">Rancho Santa Fe</span><span class="tick-item">·</span>
+    <span class="tick-item">Del Mar</span><span class="tick-item">·</span>
+    <span class="tick-item">Pacific Beach</span><span class="tick-item">·</span>
+    <span class="tick-item">Downtown San Diego</span><span class="tick-item">·</span>
+    <span class="tick-item">Coronado</span><span class="tick-item">·</span>
+    <span class="tick-item">La Jolla</span><span class="tick-item">·</span>
+    <span class="tick-item">Rancho Santa Fe</span><span class="tick-item">·</span>
+    <span class="tick-item">Del Mar</span><span class="tick-item">·</span>
+    <span class="tick-item">Pacific Beach</span><span class="tick-item">·</span>
+    <span class="tick-item">Downtown San Diego</span><span class="tick-item">·</span>
+    <span class="tick-item">Coronado</span><span class="tick-item">·</span>
+  </div>
+</div>
+
+<section class="about">
+  <div class="about-img-wrap rv rv-l">
+    <div class="about-img">
+      <div class="about-img-bg"><span class="about-initial">J</span></div>
+    </div>
+    <div class="about-badge">
+      <div class="badge-stars">★★★★★</div>
+      <div class="badge-n">Top 5</div>
+      <div class="badge-l">San Diego<br>Agent</div>
+    </div>
+  </div>
+  <div class="rv d2">
+    <div class="s-eyebrow"><div class="s-eyebrow-l"></div><span class="s-eyebrow-t">About Jaz</span></div>
+    <h2 class="s-title">La Jolla's most <em>tenacious</em> advocate.</h2>
+    <p class="s-body">Born in northern India, raised in Toronto, and rooted in San Diego since 1990 — Jaz Cook brings a global perspective to one of California's most coveted coastal markets. She's been buying and selling properties since age 17.</p>
+    <p class="s-body" style="margin-top:16px">Combining sharp negotiation skills with deep neighborhood knowledge, Jaz has earned her place as a Top-5 agent in San Diego — and a reputation for never letting a deal die. If there's a way, Jaz finds it.</p>
+    <div class="creds">
+      <div class="cred"><div class="cred-icon">🏆</div><div class="cred-txt">Top 5 Agent — San Diego County</div></div>
+      <div class="cred"><div class="cred-icon">🌊</div><div class="cred-txt">La Jolla & Coastal SD Specialist, 35+ Years</div></div>
+      <div class="cred"><div class="cred-icon">🏠</div><div class="cred-txt">Luxury, Relocation & Short Sale Expert</div></div>
+      <div class="cred"><div class="cred-icon">🌍</div><div class="cred-txt">International Buyer & Investor Network</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="listings">
+  <div class="listings-header rv">
+    <div>
+      <div class="s-eyebrow"><div class="s-eyebrow-l"></div><span class="s-eyebrow-t">Featured Properties</span></div>
+      <h2 class="s-title" style="margin-bottom:0">Exceptional <em>homes,</em><br>curated for you.</h2>
+    </div>
+    <a href="#" class="view-all">View All Listings</a>
+  </div>
+  <div class="listings-scroll rv d2">
+    <div class="lcard big">
+      <div class="lcard-img"><div class="lcard-img-inner lbg1"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:64px;opacity:.4">🏡</div></div><span class="lcard-badge badge-act">Active</span></div>
+      <div class="lcard-body">
+        <div class="lcard-price">$4,200,000</div>
+        <div class="lcard-addr">1234 Prospect Street · La Jolla, CA 92037</div>
+        <div class="lcard-meta">
+          <div class="lmeta"><strong>4</strong>Beds</div>
+          <div class="lmeta"><strong>4.5</strong>Baths</div>
+          <div class="lmeta"><strong>3,820</strong>Sq Ft</div>
+        </div>
+      </div>
+    </div>
+    <div class="lcard">
+      <div class="lcard-img"><div class="lcard-img-inner lbg2"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:44px;opacity:.4">🏖️</div></div><span class="lcard-badge badge-pnd">Pending</span></div>
+      <div class="lcard-body">
+        <div class="lcard-price">$2,750,000</div>
+        <div class="lcard-addr">5678 Ocean Walk · Del Mar, CA 92014</div>
+        <div class="lcard-meta">
+          <div class="lmeta"><strong>3</strong>Beds</div>
+          <div class="lmeta"><strong>3</strong>Baths</div>
+          <div class="lmeta"><strong>2,240</strong>Sq Ft</div>
+        </div>
+      </div>
+    </div>
+    <div class="lcard">
+      <div class="lcard-img"><div class="lcard-img-inner lbg3"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:44px;opacity:.4">🌴</div></div><span class="lcard-badge badge-sld">Sold</span></div>
+      <div class="lcard-body">
+        <div class="lcard-price">$1,895,000</div>
+        <div class="lcard-addr">910 Coast Blvd S · La Jolla, CA 92037</div>
+        <div class="lcard-meta">
+          <div class="lmeta"><strong>3</strong>Beds</div>
+          <div class="lmeta"><strong>2</strong>Baths</div>
+          <div class="lmeta"><strong>1,980</strong>Sq Ft</div>
+        </div>
+      </div>
+    </div>
+    <div class="lcard">
+      <div class="lcard-img"><div class="lcard-img-inner lbg4"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:44px;opacity:.4">🌅</div></div><span class="lcard-badge badge-act">Active</span></div>
+      <div class="lcard-body">
+        <div class="lcard-price">$3,450,000</div>
+        <div class="lcard-addr">321 Hillside Dr · Rancho Santa Fe, CA</div>
+        <div class="lcard-meta">
+          <div class="lmeta"><strong>5</strong>Beds</div>
+          <div class="lmeta"><strong>5</strong>Baths</div>
+          <div class="lmeta"><strong>4,600</strong>Sq Ft</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat-item rv"><span class="stat-n">35<sup>yr</sup></span><span class="stat-l">In Real Estate</span></div>
+  <div class="stat-item rv d1"><span class="stat-n">500<sup>+</sup></span><span class="stat-l">Homes Closed</span></div>
+  <div class="stat-item rv d2"><span class="stat-n">Top 5</span><span class="stat-l">San Diego Agent</span></div>
+  <div class="stat-item rv d3"><span class="stat-n">100<sup>%</sup></span><span class="stat-l">Client Focused</span></div>
+</section>
+
+<section class="testi">
+  <div class="rv"><div class="s-eyebrow"><div class="s-eyebrow-l"></div><span class="s-eyebrow-t">Client Stories</span></div></div>
+  <h2 class="s-title rv d1">Words from the <em>people</em><br>who know Jaz best.</h2>
+  <div class="testi-grid">
+    <div class="tc rv d2">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-q">"Jaz is the type of agent that truly has your best interest in mind. She would not let me buy investment property she didn't see the value in."</p>
+      <div class="tc-name">Marcus T.</div>
+      <div class="tc-loc">La Jolla · Investment Buyer</div>
+    </div>
+    <div class="tc rv d3">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-q">"She was absolutely everything in her power to offer the highest caliber of service. She does not stop till the job is done."</p>
+      <div class="tc-name">Rebecca & James H.</div>
+      <div class="tc-loc">Del Mar · Sellers</div>
+    </div>
+    <div class="tc rv d4">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-q">"Exceptional ability to spot a home's hidden potential. She got us more than we expected — and made the whole process feel effortless."</p>
+      <div class="tc-name">David & Sarah K.</div>
+      <div class="tc-loc">Pacific Beach · Buyers</div>
+    </div>
+  </div>
+</section>
+
+<section class="nh">
+  <div class="rv"><div class="s-eyebrow"><div class="s-eyebrow-l"></div><span class="s-eyebrow-t">Neighborhoods</span></div></div>
+  <h2 class="s-title rv d1">The markets <em>Jaz</em> knows<br>better than anyone.</h2>
+  <div class="nh-grid rv d2">
+    <div class="nh-card"><div class="nh-bg nh-bg1"></div><div class="nh-overlay"></div><div class="nh-content"><div class="nh-name">La Jolla</div><div class="nh-count">12 Active Listings</div></div></div>
+    <div class="nh-card"><div class="nh-bg nh-bg2"></div><div class="nh-overlay"></div><div class="nh-content"><div class="nh-name">Del Mar</div><div class="nh-count">8 Active Listings</div></div></div>
+    <div class="nh-card"><div class="nh-bg nh-bg3"></div><div class="nh-overlay"></div><div class="nh-content"><div class="nh-name">Pacific Beach</div><div class="nh-count">6 Active Listings</div></div></div>
+    <div class="nh-card"><div class="nh-bg nh-bg4"></div><div class="nh-overlay"></div><div class="nh-content"><div class="nh-name">Rancho Santa Fe</div><div class="nh-count">5 Active Listings</div></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="rv-l">
+    <div class="s-eyebrow"><div class="s-eyebrow-l"></div><span class="s-eyebrow-t">Get in Touch</span></div>
+    <h2 class="s-title">Ready to find<br>your <em>perfect</em> home?</h2>
+    <p class="s-body">Whether you're buying, selling, or just exploring the La Jolla and San Diego market — Jaz is accessible day and night, and ready to put 35 years of expertise to work for you.</p>
+    <div style="margin-top:44px">
+      <div class="ci-item"><div class="ci-icon">📞</div><div><div class="ci-label">Call or Text</div><div class="ci-val">(619) 985-9058</div></div></div>
+      <div class="ci-item"><div class="ci-icon">✉️</div><div><div class="ci-label">Email</div><div class="ci-val">jaz@jazcookrealestate.com</div></div></div>
+      <div class="ci-item"><div class="ci-icon">📍</div><div><div class="ci-label">Office</div><div class="ci-val">245 Coast Blvd · La Jolla, CA 92037</div></div></div>
+    </div>
+  </div>
+  <div class="contact-form rv-r d2">
+    <div class="form-title">Send Jaz a Message</div>
+    <div class="frow">
+      <div class="fg"><label class="flabel">First Name</label><input class="finput" placeholder="Your first name" type="text"></div>
+      <div class="fg"><label class="flabel">Last Name</label><input class="finput" placeholder="Your last name" type="text"></div>
+    </div>
+    <div class="fg"><label class="flabel">Email</label><input class="finput" placeholder="your@email.com" type="email"></div>
+    <div class="fg"><label class="flabel">Phone</label><input class="finput" placeholder="(619) 000-0000" type="tel"></div>
+    <div class="fg"><label class="flabel">Message</label><textarea class="finput ftextarea" placeholder="Tell Jaz what you're looking for..."></textarea></div>
+    <button class="fsub">Send Message</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Jaz Cook · La Jolla Real Estate</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">DRE License</a>
+    <a href="#">Big Block Realty</a>
+  </div>
+  <div class="footer-copy">© 2025 Jaz Cook. All rights reserved.</div>
+</footer>
+
+<script>
+// Cursor
+const cur = document.getElementById('cur');
+const ring = document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function raf(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(raf)})();
+document.querySelectorAll('a,button,.lcard,.nh-card,.h-stat').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('hovering');ring.classList.add('hovering')});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('hovering');ring.classList.remove('hovering')});
+});
+// Nav scroll
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>80));
+// Reveal
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.1});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
